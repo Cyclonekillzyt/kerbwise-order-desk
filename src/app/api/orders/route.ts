@@ -110,7 +110,7 @@ export async function GET(request: NextRequest) {
     }
 
     const queryString = cleanParams.toString();
-    const endpoint = queryString ? `?${queryString}` : "";
+    const endpoint = queryString ? `/orders?${queryString}` : "/orders";
 
     const response = await ordersApiFetch(endpoint);
 

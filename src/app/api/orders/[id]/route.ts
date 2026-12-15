@@ -1,6 +1,4 @@
 import { ordersApiFetch } from "@/lib/orders-api";
-import { error } from "console";
-import { on } from "events";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(
@@ -81,7 +79,7 @@ export async function PATCH(
       version < 0
     ) {
       return NextResponse.json(
-        { error: "Version must be a positive integer." },
+        { error: "Version must be a non-negative integer." },
         { status: 400 },
       );
     }

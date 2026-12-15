@@ -1,0 +1,51 @@
+.orders-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.orders-toolbar input,
+.orders-toolbar select {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.orders-toolbar input {
+  flex: 1;
+  min-width: 0;
+}
+
+.orders-toolbar input::placeholder {
+  color: var(--text-subtle);
+}
+
+.orders-toolbar select {
+  min-width: 170px;
+}
+
+.orders-toolbar input:focus,
+.orders-toolbar select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+@media (max-width: 768px) {
+  .orders-toolbar {
+    flex-direction: column;
+  }
+
+  .orders-toolbar input,
+  .orders-toolbar select {
+    width: 100%;
+    min-height: 48px;
+  }
+}
