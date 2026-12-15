@@ -2,6 +2,10 @@ export type OrderStatus = "new" | "paid" | "fulfilled" | "cancelled";
 
 export type OrderChannel = "web" | "whatsapp" | "pos";
 
+export type SortField = "createdAt" | "total";
+
+export type SortDirection = "asc" | "desc";
+
 export interface Order {
   id: string;
   number: number;
@@ -26,5 +30,7 @@ export interface OrderFilters {
   q?: string;
   status?: string;
   page?: number;
-  size?: number
+  size?: number;
+  sort?: SortField;
+  dir?: SortDirection;
 }

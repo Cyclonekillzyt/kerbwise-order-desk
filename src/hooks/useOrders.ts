@@ -1,6 +1,9 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { fetchOrders } from "@/services/orders";
 import type { Order } from "@/types/Order";
+import { usePagination } from "./usePagination";
+import { useOrderFilters } from "./useOrderFilters";
+import { useOrderSort } from "./useOrderSort";
 
 const PAGE_SIZE = 25;
 
@@ -8,11 +11,14 @@ export function useOrders() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [total, setTotal] = useState(0);
-  const [pageInput, setPageInput] = useState("1");
 
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pagination = usePagination(PAGE_SIZE);
+  const filters = useOrderFilters(pagination.resetToFirstPage);
+  const sorting = useOrderSort(pagination.resetToFirstPage);
+
+  const { currentPage, setTotal } = pagination;
+  const { search, statusFilter } = filters;
+  const { sortField, sortDir } = sorting;
 
   useEffect(() => {
     let ignore = false;
@@ -21,10 +27,15 @@ export function useOrders() {
       try {
         setLoading(true);
         setError(null);
-        const data = await fetchOrders({ page: currentPage, size: PAGE_SIZE });
-        if (ignore) {
-          return;
-        }
+        const data = await fetchOrders({
+          page: currentPage,
+          size: PAGE_SIZE,
+          q: search,
+          status: statusFilter,
+          sort: sortField ?? undefined,
+          dir: sortField ? sortDir : undefined,
+        });
+        if (ignore) return;
         setOrders(data.orders);
         setTotal(data.total);
       } catch (error) {
@@ -39,84 +50,24 @@ export function useOrders() {
         setLoading(false);
       }
     }
+
     loadOrders();
     return () => {
       ignore = true;
     };
-  }, [currentPage]);
+  }, [currentPage, search, statusFilter, setTotal, sortField, sortDir]);
 
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) {
-        clearTimeout(timerRef.current);
-      }
-    };
-  }, []);
-
-  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-
-  const changePage = (newPage: number) => {
-    if (timerRef.current) {
-      clearTimeout(timerRef.current);
-    }
-    setCurrentPage(newPage);
-    setPageInput(String(newPage));
-  };
-
-  const previousPage = () => {
-    if (currentPage > 1) {
-      changePage(currentPage - 1);
-    }
-  };
-
-  const nextPage = () => {
-    if (currentPage < totalPages) {
-      changePage(currentPage + 1);
-    }
-  };
-
-  const goToPage = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    setPageInput(value);
-
-    if (timerRef.current) {
-      clearTimeout(timerRef.current);
-    }
-
-    const parsed = Number(value);
-    if (
-      value.trim() === "" ||
-      !Number.isInteger(parsed) ||
-      parsed < 1 ||
-      parsed > totalPages
-    ) {
-      return;
-    }
-
-    timerRef.current = setTimeout(() => {
-      setCurrentPage(parsed);
-    }, 400);
-  };
-
-  const resetPageInput = () => {
-    const parsed = Number(pageInput);
-    if (!Number.isInteger(parsed) || parsed < 1 || parsed > totalPages) {
-      if (timerRef.current) clearTimeout(timerRef.current);
-      setPageInput(String(currentPage));
-    }
-  };
+  const emptyMessage = filters.hasFilters
+    ? "No orders match your search or filter."
+    : "No orders found.";
 
   return {
     orders,
     loading,
     error,
-    currentPage,
-    total,
-    totalPages,
-    previousPage,
-    nextPage,
-    goToPage,
-    pageInput,
-    resetPageInput,
+    emptyMessage,
+    ...pagination,
+    ...filters,
+    ...sorting,
   };
 }

@@ -1,4 +1,4 @@
-import type { Order } from "@/types/Order";
+import type { Order, SortField, SortDirection } from "@/types/Order";
 import {
   formatCurrency,
   formatDate,
@@ -14,6 +14,48 @@ interface OrdersTableProps {
   orders: Order[];
   loading: boolean;
   error: string | null;
+  emptyMessage: string;
+  sortField: SortField | null;
+  sortDir: SortDirection;
+  onSort: (field: SortField) => void;
+}
+
+interface SortableHeaderProps {
+  label: string;
+  field: SortField;
+  sortField: SortField | null;
+  sortDir: SortDirection;
+  onSort: (field: SortField) => void;
+}
+
+function SortableHeader({
+  label,
+  field,
+  sortField,
+  sortDir,
+  onSort,
+}: SortableHeaderProps) {
+  const active = sortField === field;
+  const ariaSort = active
+    ? sortDir === "asc"
+      ? "ascending"
+      : "descending"
+    : "none";
+
+  return (
+    <th aria-sort={ariaSort}>
+      <button
+        type="button"
+        className={styles["sort-button"]}
+        onClick={() => onSort(field)}
+      >
+        {label}
+        <span aria-hidden="true">
+          {active ? (sortDir === "asc" ? "▲" : "▼") : "↕"}
+        </span>
+      </button>
+    </th>
+  );
 }
 
 function OrderRow({ order }: { order: Order }) {
@@ -39,6 +81,10 @@ export default function OrdersTable({
   orders,
   loading,
   error,
+  emptyMessage,
+  sortField,
+  sortDir,
+  onSort,
 }: OrdersTableProps) {
   return (
     <div className={styles["orders-table-wrapper"]}>
@@ -49,8 +95,20 @@ export default function OrdersTable({
             <th>Order NO.</th>
             <th>Customer</th>
             <th>Source</th>
-            <th>Date</th>
-            <th>Total</th>
+            <SortableHeader
+              label="Date"
+              field="createdAt"
+              sortField={sortField}
+              sortDir={sortDir}
+              onSort={onSort}
+            />
+            <SortableHeader
+              label="Total"
+              field="total"
+              sortField={sortField}
+              sortDir={sortDir}
+              onSort={onSort}
+            />
             <th>Payment</th>
             <th>Fulfilment</th>
           </tr>
@@ -67,7 +125,7 @@ export default function OrdersTable({
             </tr>
           ) : orders.length === 0 ? (
             <tr>
-              <td colSpan={COLUMN_COUNT}>No orders found.</td>
+              <td colSpan={COLUMN_COUNT}>{emptyMessage}</td>
             </tr>
           ) : (
             orders.map((order) => <OrderRow key={order.id} order={order} />)

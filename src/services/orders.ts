@@ -24,6 +24,11 @@ export async function fetchOrders(filters: OrderFilters = {}): Promise<OrdersRes
     params.set("pageSize", String(filters.size));
   }
 
+  if (filters.sort && filters.dir) {
+    params.set("sort", filters.sort);
+    params.set("dir", filters.dir);
+  }
+
   const queryString = params.toString();
   const endpoint = queryString ? `/api/orders?${queryString}` : "/api/orders";
 
