@@ -7,8 +7,19 @@ import OrdersHeading from "../components/OrdersHeading";
 import OrdersToolbar from "../components/OrdersToolbar";
 import OrdersTable from "../components/OrdersTable";
 import Pagination from "../components/Pagination";
+import { useCallback, useState } from "react";
+import OrderModal from "../components/OrderModal";
+import Toast from "../components/Toast";
+import { useToasts } from "@/hooks/useToast";
 
 export default function Home() {
+  const { toasts, showToast, dismissToast } = useToasts();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const onNewOrder = useCallback(
+    () => showToast("New order received."),
+    [showToast],
+  );
+
   const {
     orders,
     loading,
@@ -30,7 +41,8 @@ export default function Home() {
     sortField,
     sortDir,
     toggleSort,
-  } = useOrders();
+    updateOrder,
+  } = useOrders(onNewOrder);
 
   return (
     <div className={styles.dashboard}>
@@ -58,6 +70,7 @@ export default function Home() {
             sortField={sortField}
             sortDir={sortDir}
             onSort={toggleSort}
+            onSelect={setSelectedId}
           />
           <Pagination
             currentPage={currentPage}
@@ -71,6 +84,15 @@ export default function Home() {
           />
         </section>
       </main>
+      {selectedId && (
+        <OrderModal
+          orderId={selectedId}
+          onClose={() => setSelectedId(null)}
+          onUpdated={updateOrder}
+          showToast={showToast}
+        />
+      )}
+      <Toast toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 }

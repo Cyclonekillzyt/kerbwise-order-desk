@@ -48,6 +48,13 @@
   transition: all 0.2s ease;
 }
 
+button.nav-link{
+  border: 1px solid var(--sidebar-bg);
+  color: inherit;
+  cursor: pointer;
+  background: var(--sidebar-bg-active);
+}
+
 .nav-link:hover,
 .nav-link.active {
   background: var(--sidebar-bg-active);

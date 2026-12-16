@@ -1,4 +1,4 @@
-import type { OrdersResponse, OrderFilters } from "@/types/Order";
+import type { OrdersResponse, OrderFilters, OrderDetails } from "@/types/Order";
 
 export async function fetchOrders(filters: OrderFilters = {}): Promise<OrdersResponse>{
   const params = new URLSearchParams();
@@ -53,4 +53,28 @@ export async function fetchOrders(filters: OrderFilters = {}): Promise<OrdersRes
 
   return response.json() as Promise<OrdersResponse>;
 
+}
+
+async function readOrder(response: Response): Promise<OrderDetails> {
+  if (!response.ok) {
+    const data = await response.json().catch(() => null);
+    const error = new Error(data?.error ?? "Something went wrong.");
+    error.name = String(response.status);
+    if (response.status === 404) error.message = "Order not found.";
+    throw error;
+  }
+  return response.json();
+}
+
+export async function fetchOrder(id: string) {
+  return readOrder(await fetch(`/api/orders/${encodeURIComponent(id)}`));
+}
+
+export async function fulfilOrder(id: string, version: number) {
+  const response = await fetch(`/api/orders/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status: "fulfilled", version }),
+  });
+  return readOrder(response);
 }

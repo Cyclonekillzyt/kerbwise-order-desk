@@ -37,6 +37,12 @@
   --accent-hover: #a7b7ff;
   --accent-soft: #29365e;
   --accent-ring: rgba(141, 162, 255, 0.2);
+  --sidebar-bg: #172033;
+  --sidebar-bg-active: #29364e;
+  --sidebar-border: #354056;
+  --sidebar-text: #c4cad5;
+  --sidebar-text-muted: #a5adbd;
+  --sidebar-text-active: #ffffff;
   --success-bg: #173b2b;
   --success-text: #a6e5bd;
   --danger-bg: #492626;

@@ -6,6 +6,14 @@ export type SortField = "createdAt" | "total";
 
 export type SortDirection = "asc" | "desc";
 
+export type ToastType = "success" | "error" | "info";
+
+export interface Toast {
+  id: number;
+  message: string;
+  type: ToastType;
+}
+
 export interface Order {
   id: string;
   number: number;
@@ -33,4 +41,17 @@ export interface OrderFilters {
   size?: number;
   sort?: SortField;
   dir?: SortDirection;
+}
+
+export interface OrderDetails extends Order {
+  lines: { name: string; qty: number; lineTotal: number }[];
+  address?: string | { line1?: string; area?: string };
+  notes?: string;
+}
+
+export interface OrderModalProps {
+  orderId: string;
+  onClose: () => void;
+  onUpdated: (order: Order) => void;
+  showToast: (message: string, type?: ToastType) => void;
 }

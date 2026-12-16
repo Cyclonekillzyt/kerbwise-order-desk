@@ -83,10 +83,19 @@ function convertUnixTimestamp(ts: number): number {
   return Math.abs(ts) < 1e12 ? ts * 1000 : ts;
 }
 
+export function formatAddress(address: unknown): string {
+  if (typeof address === "string") return address.trim();
+  if (typeof address !== "object" || address === null) return "";
+
+  const { line1, area } = address as { line1?: string; area?: string };
+  return [line1, area].filter(Boolean).join(", ");
+}
+
 export function getPaymentStatus(order: Order) {
   const stauts = order.status.toLowerCase();
 
   switch (stauts) {
+    case "fulfilled":
     case "paid":
       return "Paid";
     case "new":
@@ -96,12 +105,13 @@ export function getPaymentStatus(order: Order) {
       return "On Hold";
     case "cancelled":
       return "Cancelled";
+    default: return "unknown"
   }
 }
 
 export function getFulfilmentStatus(order: Order) {
-  if (order.status === "fulfilled") return "Fulfilled";
-  if (order.status === "cancelled") return "Cancelled";
+  if (order.status.toLowerCase() === "fulfilled") return "Fulfilled";
+  if (order.status.toLowerCase() === "cancelled") return "Cancelled";
   return "Not fulfilled";
 }
 

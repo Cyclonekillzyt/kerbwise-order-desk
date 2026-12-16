@@ -19,6 +19,7 @@ interface OrdersTableProps {
   sortField: SortField | null;
   sortDir: SortDirection;
   onSort: (field: SortField) => void;
+  onSelect: (id: string) => void;
 }
 
 interface SortableHeaderProps {
@@ -59,9 +60,27 @@ function SortableHeader({
   );
 }
 
-function OrderRow({ order }: { order: Order }) {
+function OrderRow({
+  order,
+  onSelect,
+}: {
+  order: Order;
+  onSelect: (id: string) => void;
+}) {
+  function handleKeyDown(event: React.KeyboardEvent<HTMLTableRowElement>) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onSelect(order.id);
+    }
+  }
   return (
-    <tr>
+    <tr
+      className={styles["clickable-row"]}
+      onClick={() => onSelect(order.id)}
+      onKeyDown={handleKeyDown}
+      tabIndex={0}
+      role="button"
+    >
       <td className={styles["order-id"]}>{order.id}</td>
       <td>{order.number}</td>
       <td className={styles["customer-cell"]}>
@@ -70,7 +89,9 @@ function OrderRow({ order }: { order: Order }) {
           data-tooltip={formatCustomerName(order.customerName)}
           tabIndex={0}
         >
-          <span className={styles["customer-text"]}>{formatCustomerName(order.customerName)}</span>
+          <span className={styles["customer-text"]}>
+            {formatCustomerName(order.customerName)}
+          </span>
         </div>
       </td>
       <td>{order.channel}</td>
@@ -94,6 +115,7 @@ export default function OrdersTable({
   sortField,
   sortDir,
   onSort,
+  onSelect,
 }: OrdersTableProps) {
   return (
     <div className={styles["orders-table-wrapper"]}>
@@ -137,7 +159,9 @@ export default function OrdersTable({
               <td colSpan={COLUMN_COUNT}>{emptyMessage}</td>
             </tr>
           ) : (
-            orders.map((order) => <OrderRow key={order.id} order={order} />)
+            orders.map((order) => (
+              <OrderRow key={order.id} onSelect={onSelect} order={order} />
+            ))
           )}
         </tbody>
       </table>

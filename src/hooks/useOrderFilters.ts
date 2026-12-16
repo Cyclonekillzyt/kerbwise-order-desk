@@ -18,6 +18,7 @@ export function useOrderFilters(onFilterChange: () => void) {
   const onSearchChange = (e: ChangeEvent<HTMLInputElement>) => {
     setSearchInput(e.target.value);
     debouncedCommit.run(e.target.value);
+    
   };
 
   const submitSearch = (e: React.SubmitEvent<HTMLFormElement>) => {

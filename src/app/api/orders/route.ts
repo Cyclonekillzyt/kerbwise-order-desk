@@ -1,5 +1,6 @@
 import { ordersApiFetch } from "@/lib/orders-api";
 import { NextRequest, NextResponse } from "next/server";
+import { withoutPhone } from "@/lib/orders-sanitize";
 
 const ALLOWED_STATUSES = new Set(["new", "paid", "fulfilled", "cancelled"]);
 const ALLOWED_SORTS = new Set(["createdAt", "total", "customer", "status"]);
@@ -130,7 +131,7 @@ export async function GET(request: NextRequest) {
 
     const data = await response.json();
 
-    return NextResponse.json(data);
+    return NextResponse.json({...data, orders: data.orders.map(withoutPhone)});
   } catch (error) {
     console.error("Unexpected error forwarding request:", error);
     return NextResponse.json(

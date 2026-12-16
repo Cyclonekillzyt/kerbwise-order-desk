@@ -1,0 +1,51 @@
+.modal {
+  margin: auto;
+  width: min(520px, calc(100% - 24px));
+  max-height: 90vh;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.header,
+.lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.lines {
+  list-style: none;
+  margin: 16px 0;
+  border-block: 1px solid var(--border);
+}
+
+.total {
+  font-weight: 700;
+  text-align: right;
+}
+
+.modal .fulfil {
+  width: 100%;
+  margin-top: 16px;
+  background: var(--accent);
+  color: var(--surface);
+}

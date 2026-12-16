@@ -1,5 +1,6 @@
 import { ordersApiFetch } from "@/lib/orders-api";
 import { NextRequest, NextResponse } from "next/server";
+import { withoutPhone } from "@/lib/orders-sanitize";
 
 export async function GET(
   request: NextRequest,
@@ -26,7 +27,7 @@ export async function GET(
 
     const data = await response.json();
 
-    return NextResponse.json(data);
+    return NextResponse.json(withoutPhone(data));
   } catch (error) {
     console.error("Unexpected error forwarding request:", error);
     return NextResponse.json(
@@ -116,7 +117,7 @@ export async function PATCH(
     }
 
     const updatedOrder = await updateResponse.json();
-    return NextResponse.json(updatedOrder);
+    return NextResponse.json(withoutPhone(updatedOrder));
   } catch (error) {
     console.error("Unexpected error updating order:", error);
     return NextResponse.json(

@@ -1,4 +1,5 @@
 import styles from "./Sidebar.module.css";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Sidebar() {
   return (
@@ -19,6 +20,7 @@ export default function Sidebar() {
         >
           <span>Orders</span>
         </a>
+        <ThemeToggle className={styles["nav-link"]} />
       </nav>
 
       <div className={styles["sidebar-footer"]}>
