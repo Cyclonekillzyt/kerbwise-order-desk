@@ -11,6 +11,7 @@ import { useCallback, useState } from "react";
 import OrderModal from "../components/OrderModal";
 import Toast from "../components/Toast";
 import { useToasts } from "@/hooks/useToast";
+import { Export } from "@/components/Export";
 
 export default function Home() {
   const { toasts, showToast, dismissToast } = useToasts();
@@ -42,6 +43,7 @@ export default function Home() {
     sortDir,
     toggleSort,
     updateOrder,
+    search,
   } = useOrders(onNewOrder);
 
   return (
@@ -62,6 +64,7 @@ export default function Home() {
             onSearchSubmit={submitSearch}
             onStatusChange={changeStatus}
           />
+          <Export search={search} statusFilter={statusFilter} />
           <OrdersTable
             orders={orders}
             loading={loading}

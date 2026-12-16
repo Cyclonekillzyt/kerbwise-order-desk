@@ -1,4 +1,4 @@
-import type { Toast } from "../hooks/useToast";
+import type { Toast } from "@/types/Order";
 import styles from "./Toasts.module.css";
 
 interface ToastsProps {

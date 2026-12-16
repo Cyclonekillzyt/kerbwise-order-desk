@@ -85,6 +85,38 @@ export async function PATCH(
       );
     }
 
+    const response = await ordersApiFetch(`/orders/${id}`);
+
+    if (!response.ok) {
+      console.error(
+        "Orders provider returned an error:",
+        response.status,
+        response.statusText,
+      );
+      return NextResponse.json(
+        {
+          error: "Unable to retrieve orders from the provider",
+        },
+        { status: response.status },
+      );
+    }
+
+    const data = await response.json();
+    
+    if (data.version !== version) {
+      return NextResponse.json(
+        { error: "This order has changed. Refresh it before trying again." },
+        { status: 409 },
+      );
+    }
+
+    if (status === "fulfilled" && data.status !== "paid") {
+      return NextResponse.json(
+        { error: "Only paid orders can be fulfilled." },
+        { status: 422 },
+      );
+    }
+
     const updateResponse = await ordersApiFetch(`/orders/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
