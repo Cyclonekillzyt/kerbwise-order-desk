@@ -38,6 +38,7 @@ export function useOrders() {
         if (ignore) return;
         setOrders(data.orders);
         setTotal(data.total);
+        console.log(data);
       } catch (error) {
         if (ignore) return;
         setError(

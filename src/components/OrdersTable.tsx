@@ -1,5 +1,6 @@
 import type { Order, SortField, SortDirection } from "@/types/Order";
 import {
+  formatCustomerName,
   formatCurrency,
   formatDate,
   getPaymentStatus,
@@ -63,7 +64,15 @@ function OrderRow({ order }: { order: Order }) {
     <tr>
       <td className={styles["order-id"]}>{order.id}</td>
       <td>{order.number}</td>
-      <td>{order.customerName}</td>
+      <td className={styles["customer-cell"]}>
+        <div
+          className={styles["customer-tooltip"]}
+          data-tooltip={formatCustomerName(order.customerName)}
+          tabIndex={0}
+        >
+          <span className={styles["customer-text"]}>{formatCustomerName(order.customerName)}</span>
+        </div>
+      </td>
       <td>{order.channel}</td>
       <td>{formatDate(order.createdAt)}</td>
       <td>{formatCurrency(order.total)}</td>
