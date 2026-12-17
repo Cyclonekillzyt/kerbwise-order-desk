@@ -110,7 +110,7 @@ export async function PATCH(
       );
     }
 
-    if (status === "fulfilled" && data.status !== "paid") {
+    if (status === "fulfilled" && String(data.status).toLowerCase() !== "paid") {
       return NextResponse.json(
         { error: "Only paid orders can be fulfilled." },
         { status: 422 },

@@ -1,22 +1,23 @@
 import { exportOrders } from "@/services/exportOrders";
 import { useState } from "react";
-import { useToasts } from "@/hooks/useToast";
 import styles from "./Export.module.css"
+import { ToastType } from "@/types/Order";
 
 export type StatusFilter = string;
 
 export interface ExportProps {
   search: string;
   statusFilter: StatusFilter;
+  showToast: (message: string, type?: ToastType) => void;
 }
 
-export const Export = ({search,statusFilter}: ExportProps) => {
+export const Export = ({search,statusFilter, showToast}: ExportProps) => {
   const [exporting, setExporting] = useState(false);
-  const {  showToast } = useToasts();
   const handleExport = async () => {
     setExporting(true);
     try {
       await exportOrders(search, statusFilter);
+      showToast("Export Successful","success")
     } catch {
       showToast("Export failed. Please try again.", "error");
     } finally {

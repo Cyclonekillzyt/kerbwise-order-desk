@@ -64,7 +64,7 @@ export default function Home() {
             onSearchSubmit={submitSearch}
             onStatusChange={changeStatus}
           />
-          <Export search={search} statusFilter={statusFilter} />
+          <Export search={search} statusFilter={statusFilter} showToast={showToast}/>
           <OrdersTable
             orders={orders}
             loading={loading}
