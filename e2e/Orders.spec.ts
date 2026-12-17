@@ -16,6 +16,10 @@ const API_KEY = process.env.ORDERS_API_KEY;
 const headers = { Authorization: `Bearer ${API_KEY}` };
 
 const rows = (page: Page) => page.locator("tbody tr");
+const orderRow = (page: Page, number: number) =>
+  rows(page).filter({
+    has: page.getByRole("cell", { name: String(number), exact: true }),
+  });
 const search = (page: Page) =>
   page.getByRole("searchbox", { name: "Search orders" });
 const statusFilter = (page: Page) => page.getByLabel("Filter orders by status");
@@ -33,12 +37,12 @@ async function firstOrder(request: APIRequestContext, status: string) {
 async function findOrder(page: Page, number: number) {
   await search(page).fill(String(number));
   await search(page).press("Enter");
-  await expect(rows(page)).toHaveText([new RegExp(String(number))]);
+  await expect(orderRow(page, number)).toHaveCount(1);
 }
 
 async function openOrder(page: Page, number: number) {
   await findOrder(page, number);
-  await rows(page).first().click();
+  await orderRow(page, number).click();
   await expect(page.getByRole("dialog")).toContainText(`Order #${number}`);
 }
 

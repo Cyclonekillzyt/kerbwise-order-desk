@@ -5,7 +5,7 @@ export default defineConfig({
   workers: 1, 
   use: { baseURL: "http://localhost:3000" },
   webServer: [
-    { command: "node orders-server.js", port: 4000 },
+    { command: "node orders-server.js --real", port: 4000 },
     { command: "npm run dev", port: 3000 },
   ],
 });
