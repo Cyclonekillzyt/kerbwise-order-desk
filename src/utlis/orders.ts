@@ -92,9 +92,9 @@ export function formatAddress(address: unknown): string {
 }
 
 export function getPaymentStatus(order: Order) {
-  const stauts = order.status.toLowerCase();
+  const status = order.status.toLowerCase();
 
-  switch (stauts) {
+  switch (status) {
     case "fulfilled":
     case "paid":
       return "Paid";
@@ -116,7 +116,7 @@ export function getFulfilmentStatus(order: Order) {
 }
 
 export function canFulfil(order: Order) {
-  return order.status === "paid";
+  return order.status.toLowerCase() === "paid";
 }
 
 export function toClassName(label: string) {
